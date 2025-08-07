@@ -1,0 +1,615 @@
+<!-- ================================ -->
+<!-- public/index.html - Frontend Interface -->
+<!-- ================================ -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Healthcare AI Scheduler</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);
+        }
+
+        .header h1 {
+            color: #4CAF50;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);
+        }
+
+        .card h2 {
+            color: #4CAF50;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #555;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #4CAF50;
+            box-shadow: 0 0 10px rgba(76, 175, 80, 0.3);
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 15px 30px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.4);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #2196F3, #1976D2);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #f44336, #d32f2f);
+        }
+
+        .status {
+            padding: 15px;
+            border-radius: 10px;
+            margin: 10px 0;
+            font-weight: 600;
+        }
+
+        .status.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .status.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .status.info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+
+        .appointments-list {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .appointment-item {
+            background: #f8f9fa;
+            border-left: 4px solid #4CAF50;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 0 10px 10px 0;
+        }
+
+        .appointment-item h4 {
+            color: #4CAF50;
+            margin-bottom: 5px;
+        }
+
+        .appointment-item p {
+            margin: 3px 0;
+            color: #666;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .loading.show {
+            display: block;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #4CAF50;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 10px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .voice-interface {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);
+        }
+
+        .voice-button {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #FF6B6B, #FF8E53);
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 20px auto;
+            display: block;
+        }
+
+        .voice-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 10px 30px rgba(255, 107, 107, 0.4);
+        }
+
+        .voice-button.listening {
+            animation: pulse 1.5s ease-in-out infinite;
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏥 Healthcare AI Scheduler</h1>
+            <p>Smart appointment booking with AI assistance</p>
+        </div>
+
+        <div class="voice-interface">
+            <h2>🎤 Voice Assistant</h2>
+            <p>Click the button and speak your appointment request</p>
+            <button class="voice-button" id="voiceBtn">🎤</button>
+            <div id="voiceStatus" class="status info" style="display: none;">
+                Ready to listen...
+            </div>
+            <div id="voiceTranscript" style="margin-top: 10px; font-style: italic; color: #666;"></div>
+        </div>
+
+        <div class="main-content">
+            <div class="card">
+                <h2>📅 Book Appointment</h2>
+                <form id="appointmentForm">
+                    <div class="form-group">
+                        <label for="patientName">Full Name *</label>
+                        <input type="text" id="patientName" name="patientName" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">Phone Number *</label>
+                        <input type="tel" id="phone" name="phone" required placeholder="+1234567890">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email (Optional)</label>
+                        <input type="email" id="email" name="email" placeholder="patient@email.com">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="doctor">Preferred Doctor</label>
+                        <select id="doctor" name="doctor">
+                            <option value="">Any Available Doctor</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="appointmentDate">Preferred Date *</label>
+                        <input type="date" id="appointmentDate" name="appointmentDate" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="appointmentTime">Preferred Time *</label>
+                        <input type="time" id="appointmentTime" name="appointmentTime" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="reason">Reason for Visit</label>
+                        <textarea id="reason" name="reason" rows="3" placeholder="Brief description of your concern"></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn">📅 Book Appointment</button>
+                </form>
+                
+                <div id="bookingStatus"></div>
+            </div>
+
+            <div class="card">
+                <h2>📋 Recent Appointments</h2>
+                <div class="loading" id="appointmentsLoading">
+                    <div class="spinner"></div>
+                    <p>Loading appointments...</p>
+                </div>
+                <div id="appointmentsList" class="appointments-list"></div>
+                <button class="btn btn-secondary" onclick="loadAppointments()">🔄 Refresh</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>📊 System Status</h2>
+            <div id="systemStatus">
+                <div class="status info">
+                    🔄 Checking system health...
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global variables
+        let isListening = false;
+        let recognition = null;
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeApp();
+        });
+
+        async function initializeApp() {
+            await loadDoctors();
+            await loadAppointments();
+            await checkSystemHealth();
+            setupVoiceRecognition();
+            setupEventListeners();
+            setMinDate();
+        }
+
+        function setupEventListeners() {
+            // Appointment form submission
+            document.getElementById('appointmentForm').addEventListener('submit', handleAppointmentSubmission);
+            
+            // Voice button
+            document.getElementById('voiceBtn').addEventListener('click', toggleVoiceRecognition);
+        }
+
+        function setMinDate() {
+            // Set minimum date to today
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('appointmentDate').min = today;
+        }
+
+        async function loadDoctors() {
+            try {
+                const response = await fetch('/api/doctors');
+                const doctors = await response.json();
+                
+                const doctorSelect = document.getElementById('doctor');
+                doctorSelect.innerHTML = '<option value="">Any Available Doctor</option>';
+                
+                doctors.forEach(doctor => {
+                    const option = document.createElement('option');
+                    option.value = doctor.id;
+                    option.textContent = `${doctor.name} - ${doctor.specialty}`;
+                    doctorSelect.appendChild(option);
+                });
+                
+            } catch (error) {
+                console.error('Failed to load doctors:', error);
+            }
+        }
+
+        async function loadAppointments() {
+            const loading = document.getElementById('appointmentsLoading');
+            const list = document.getElementById('appointmentsList');
+            
+            loading.classList.add('show');
+            
+            try {
+                const response = await fetch('/api/appointments');
+                const appointments = await response.json();
+                
+                list.innerHTML = '';
+                
+                if (appointments.length === 0) {
+                    list.innerHTML = '<div class="status info">No appointments found</div>';
+                } else {
+                    appointments.forEach(appointment => {
+                        const item = document.createElement('div');
+                        item.className = 'appointment-item';
+                        
+                        const date = new Date(appointment.appointment_date);
+                        const statusColor = appointment.status === 'scheduled' ? '#4CAF50' : '#ff9800';
+                        
+                        item.innerHTML = `
+                            <h4>${appointment.patient_name}</h4>
+                            <p><strong>Doctor:</strong> ${appointment.doctor_name}</p>
+                            <p><strong>Date:</strong> ${date.toLocaleDateString()}</p>
+                            <p><strong>Time:</strong> ${date.toLocaleTimeString()}</p>
+                            <p><strong>Status:</strong> <span style="color: ${statusColor}">${appointment.status}</span></p>
+                            ${appointment.reason ? `<p><strong>Reason:</strong> ${appointment.reason}</p>` : ''}
+                        `;
+                        
+                        list.appendChild(item);
+                    });
+                }
+                
+            } catch (error) {
+                console.error('Failed to load appointments:', error);
+                list.innerHTML = '<div class="status error">Failed to load appointments</div>';
+            } finally {
+                loading.classList.remove('show');
+            }
+        }
+
+        async function handleAppointmentSubmission(event) {
+            event.preventDefault();
+            
+            const formData = new FormData(event.target);
+            const appointmentData = {
+                patient_name: formData.get('patientName'),
+                phone: formData.get('phone'),
+                email: formData.get('email'),
+                doctor_id: formData.get('doctor') || null,
+                preferred_date: formData.get('appointmentDate'),
+                preferred_time: formData.get('appointmentTime'),
+                reason: formData.get('reason')
+            };
+            
+            const statusDiv = document.getElementById('bookingStatus');
+            statusDiv.innerHTML = '<div class="status info">📅 Booking appointment...</div>';
+            
+            try {
+                const response = await fetch('/api/appointments', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(appointmentData)
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    statusDiv.innerHTML = `
+                        <div class="status success">
+                            ✅ Appointment booked successfully!<br>
+                            <strong>Doctor:</strong> ${result.doctorName}<br>
+                            <strong>Date:</strong> ${result.appointmentDate}<br>
+                            <strong>ID:</strong> ${result.appointmentId}
+                        </div>
+                    `;
+                    
+                    // Reset form
+                    event.target.reset();
+                    setMinDate();
+                    
+                    // Refresh appointments list
+                    await loadAppointments();
+                    
+                } else {
+                    statusDiv.innerHTML = `<div class="status error">❌ Booking failed: ${result.reason}</div>`;
+                }
+                
+            } catch (error) {
+                console.error('Booking error:', error);
+                statusDiv.innerHTML = '<div class="status error">❌ Booking failed. Please try again.</div>';
+            }
+        }
+
+        function setupVoiceRecognition() {
+            if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+                const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+                recognition = new SpeechRecognition();
+                
+                recognition.continuous = false;
+                recognition.interimResults = false;
+                recognition.lang = 'en-US';
+                
+                recognition.onstart = function() {
+                    isListening = true;
+                    const btn = document.getElementById('voiceBtn');
+                    const status = document.getElementById('voiceStatus');
+                    
+                    btn.classList.add('listening');
+                    btn.innerHTML = '🔴';
+                    status.style.display = 'block';
+                    status.innerHTML = '<div class="status info">🎤 Listening... Speak your appointment request</div>';
+                };
+                
+                recognition.onresult = function(event) {
+                    const transcript = event.results[0][0].transcript;
+                    document.getElementById('voiceTranscript').innerHTML = `You said: "${transcript}"`;
+                    
+                    // Process the voice input
+                    processVoiceInput(transcript);
+                };
+                
+                recognition.onerror = function(event) {
+                    console.error('Speech recognition error:', event.error);
+                    const status = document.getElementById('voiceStatus');
+                    status.innerHTML = '<div class="status error">❌ Voice recognition error. Please try again.</div>';
+                    resetVoiceButton();
+                };
+                
+                recognition.onend = function() {
+                    resetVoiceButton();
+                };
+                
+            } else {
+                document.getElementById('voiceBtn').disabled = true;
+                document.getElementById('voiceStatus').innerHTML = '<div class="status error">❌ Voice recognition not supported in this browser</div>';
+                document.getElementById('voiceStatus').style.display = 'block';
+            }
+        }
+
+        function toggleVoiceRecognition() {
+            if (isListening) {
+                recognition.stop();
+            } else {
+                recognition.start();
+            }
+        }
+
+        function resetVoiceButton() {
+            isListening = false;
+            const btn = document.getElementById('voiceBtn');
+            const status = document.getElementById('voiceStatus');
+            
+            btn.classList.remove('listening');
+            btn.innerHTML = '🎤';
+            status.innerHTML = '<div class="status info">Ready to listen...</div>';
+        }
+
+        async function processVoiceInput(transcript) {
+            const status = document.getElementById('voiceStatus');
+            status.innerHTML = '<div class="status info">🧠 Processing your request...</div>';
+            
+            try {
+                // Send to backend for processing
+                const response = await fetch('/webhook/vapi', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        message: { content: transcript },
+                        call: { id: 'web-interface' }
+                    })
+                });
+                
+                const result = await response.json();
+                
+                status.innerHTML = `<div class="status success">🤖 AI Response: ${result.message}</div>`;
+                
+                // Refresh appointments if booking was successful
+                if (result.message.includes('scheduled') || result.message.includes('booked')) {
+                    await loadAppointments();
+                }
+                
+            } catch (error) {
+                console.error('Voice processing error:', error);
+                status.innerHTML = '<div class="status error">❌ Failed to process voice input</div>';
+            }
+        }
+
+        async function checkSystemHealth() {
+            const statusDiv = document.getElementById('systemStatus');
+            
+            try {
+                const response = await fetch('/health');
+                const health = await response.json();
+                
+                if (health.status === 'healthy') {
+                    statusDiv.innerHTML = `
+                        <div class="status success">
+                            ✅ System is healthy<br>
+                            <small>Last checked: ${new Date(health.timestamp).toLocaleString()}</small>
+                        </div>
+                    `;
+                } else {
+                    statusDiv.innerHTML = '<div class="status error">❌ System issues detected</div>';
+                }
+                
+            } catch (error) {
+                statusDiv.innerHTML = '<div class="status error">❌ Cannot connect to server</div>';
+            }
+        }
+
+        // Auto-refresh system status every 30 seconds
+        setInterval(checkSystemHealth, 30000);
+    </script>
+</body>
+</html>

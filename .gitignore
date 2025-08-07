@@ -1,0 +1,70 @@
+# ----------------------------------------
+# Node.js dependencies and logs
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+package-lock.json
+
+# Runtime data
+pids/
+*.pid
+*.seed
+*.pid.lock
+
+# Coverage
+coverage/
+*.lcov
+.nyc_output/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# IDEs
+.vscode/
+.idea/
+*.sublime-*
+*.swp
+*.swo
+
+# OS-specific files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# Logs
+logs/
+*.log
+
+# Databases and backups
+*.sqlite
+*.db
+*.backup
+*.sql.backup
+backups/
+
+# Docker
+.docker/
+docker-compose.override.yml
+
+# Temporary and build output
+tmp/
+temp/
+.tmp/
+dist/
+build/
+.cache/
+.parcel-cache/
+
+# Project-specific
+output*.log
+projectlog.txt
+PS Dhealthcare-ai-scheduler npm run_log_*.txt

@@ -1,0 +1,82 @@
+[
+  {
+    "name": "John Doe",
+    "phone": "+1234567890",
+    "email": "john.doe@example.com",
+    "dateOfBirth": "1985-05-15",
+    "emergencyContact": "Jane Doe - +1234567899",
+    "medicalNotes": "No known allergies. Regular checkup patient."
+  },
+  {
+    "name": "Jane Smith",
+    "phone": "+1234567891",
+    "email": "jane.smith@example.com",
+    "dateOfBirth": "1990-08-22",
+    "emergencyContact": "Robert Smith - +1234567898",
+    "medicalNotes": "Allergic to penicillin. History of asthma."
+  },
+  {
+    "name": "Mike Johnson",
+    "phone": "+1234567892",
+    "email": "mike.johnson@example.com",
+    "dateOfBirth": "1978-12-03",
+    "emergencyContact": "Sarah Johnson - +1234567897",
+    "medicalNotes": "Diabetic. Takes insulin regularly."
+  },
+  {
+    "name": "Alice Brown",
+    "phone": "+1234567893",
+    "email": "alice.brown@example.com",
+    "dateOfBirth": "1992-03-18",
+    "emergencyContact": "David Brown - +1234567896",
+    "medicalNotes": "Pregnant - 2nd trimester. Due date: March 2024."
+  },
+  {
+    "name": "David Wilson",
+    "phone": "+1234567894",
+    "email": "david.wilson@example.com",
+    "dateOfBirth": "1987-11-09",
+    "emergencyContact": "Lisa Wilson - +1234567895",
+    "medicalNotes": "Recent knee surgery. Physical therapy ongoing."
+  },
+  {
+    "name": "Emily Chen",
+    "phone": "+1234567895",
+    "email": "emily.chen@example.com",
+    "dateOfBirth": "1995-07-14",
+    "emergencyContact": "Kevin Chen - +1234567894",
+    "medicalNotes": "No significant medical history. First visit."
+  },
+  {
+    "name": "Robert Garcia",
+    "phone": "+1234567896",
+    "email": "robert.garcia@example.com",
+    "dateOfBirth": "1982-01-30",
+    "emergencyContact": "Maria Garcia - +1234567893",
+    "medicalNotes": "High blood pressure. Takes medication daily."
+  },
+  {
+    "name": "Sarah Miller",
+    "phone": "+1234567897",
+    "email": "sarah.miller@example.com",
+    "dateOfBirth": "1988-09-25",
+    "emergencyContact": "Tom Miller - +1234567892",
+    "medicalNotes": "Anxiety disorder. Regular therapy sessions."
+  },
+  {
+    "name": "Kevin Lee",
+    "phone": "+1234567898",
+    "email": "kevin.lee@example.com",
+    "dateOfBirth": "1993-04-12",
+    "emergencyContact": "Amy Lee - +1234567891",
+    "medicalNotes": "Athlete. Regular sports physicals needed."
+  },
+  {
+    "name": "Lisa Taylor",
+    "phone": "+1234567899",
+    "email": "lisa.taylor@example.com",
+    "dateOfBirth": "1986-06-08",
+    "emergencyContact": "Mark Taylor - +1234567890",
+    "medicalNotes": "Vegetarian. Vitamin B12 deficiency monitoring."
+  }
+]

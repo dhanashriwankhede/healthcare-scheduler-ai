@@ -1,0 +1,135 @@
+[
+  {
+    "name": "Dr. Sarah Johnson",
+    "specialty": "General Medicine",
+    "licenseNumber": "GM001",
+    "availableHours": {
+      "monday": ["09:00", "17:00"],
+      "tuesday": ["09:00", "17:00"],
+      "wednesday": ["09:00", "17:00"],
+      "thursday": ["09:00", "17:00"],
+      "friday": ["09:00", "17:00"]
+    },
+    "breakTimes": {
+      "lunch": ["12:00", "13:00"]
+    },
+    "appointmentDuration": 30,
+    "bio": "Board-certified family medicine physician with 15 years of experience. Specializes in preventive care and chronic disease management."
+  },
+  {
+    "name": "Dr. Michael Chen",
+    "specialty": "Cardiology",
+    "licenseNumber": "CD002",
+    "availableHours": {
+      "monday": ["08:00", "16:00"],
+      "tuesday": ["08:00", "16:00"],
+      "wednesday": ["08:00", "16:00"],
+      "thursday": ["08:00", "16:00"],
+      "friday": ["08:00", "14:00"]
+    },
+    "breakTimes": {
+      "lunch": ["12:30", "13:30"]
+    },
+    "appointmentDuration": 45,
+    "bio": "Interventional cardiologist with expertise in heart disease prevention and treatment. Fellowship trained in advanced cardiac procedures."
+  },
+  {
+    "name": "Dr. Emily Davis",
+    "specialty": "Dermatology",
+    "licenseNumber": "DM003",
+    "availableHours": {
+      "monday": ["10:00", "18:00"],
+      "wednesday": ["10:00", "18:00"],
+      "friday": ["10:00", "18:00"],
+      "saturday": ["09:00", "13:00"]
+    },
+    "breakTimes": {
+      "lunch": ["13:00", "14:00"]
+    },
+    "appointmentDuration": 20,
+    "bio": "Dermatologist specializing in skin cancer screening, acne treatment, and cosmetic procedures. Published researcher in dermatological sciences."
+  },
+  {
+    "name": "Dr. Robert Wilson",
+    "specialty": "Orthopedics",
+    "licenseNumber": "OR004",
+    "availableHours": {
+      "tuesday": ["07:00", "15:00"],
+      "wednesday": ["07:00", "15:00"],
+      "thursday": ["07:00", "15:00"],
+      "friday": ["07:00", "15:00"],
+      "saturday": ["08:00", "12:00"]
+    },
+    "breakTimes": {
+      "lunch": ["11:30", "12:30"]
+    },
+    "appointmentDuration": 30,
+    "bio": "Orthopedic surgeon specializing in sports medicine and joint replacement. Former team physician for professional sports teams."
+  },
+  {
+    "name": "Dr. Lisa Martinez",
+    "specialty": "Pediatrics",
+    "licenseNumber": "PD005",
+    "availableHours": {
+      "monday": ["08:00", "16:00"],
+      "tuesday": ["08:00", "16:00"],
+      "wednesday": ["08:00", "16:00"],
+      "thursday": ["08:00", "16:00"],
+      "friday": ["08:00", "16:00"]
+    },
+    "breakTimes": {
+      "lunch": ["12:00", "13:00"]
+    },
+    "appointmentDuration": 25,
+    "bio": "Board-certified pediatrician with special interest in developmental pediatrics and adolescent medicine. Fluent in English and Spanish."
+  },
+  {
+    "name": "Dr. James Anderson",
+    "specialty": "Neurology",
+    "licenseNumber": "NR006",
+    "availableHours": {
+      "monday": ["09:00", "17:00"],
+      "tuesday": ["09:00", "17:00"],
+      "thursday": ["09:00", "17:00"],
+      "friday": ["09:00", "17:00"]
+    },
+    "breakTimes": {
+      "lunch": ["12:00", "13:00"]
+    },
+    "appointmentDuration": 60,
+    "bio": "Neurologist specializing in headache disorders, epilepsy, and movement disorders. Research focus on neurodegenerative diseases."
+  },
+  {
+    "name": "Dr. Maria Rodriguez",
+    "specialty": "Psychiatry",
+    "licenseNumber": "PS007",
+    "availableHours": {
+      "monday": ["10:00", "18:00"],
+      "tuesday": ["10:00", "18:00"],
+      "wednesday": ["10:00", "18:00"],
+      "thursday": ["10:00", "18:00"],
+      "friday": ["10:00", "16:00"]
+    },
+    "breakTimes": {
+      "lunch": ["13:00", "14:00"]
+    },
+    "appointmentDuration": 50,
+    "bio": "Board-certified psychiatrist specializing in anxiety disorders, depression, and ADHD. Integrative approach combining therapy and medication management."
+  },
+  {
+    "name": "Dr. Thomas Kim",
+    "specialty": "Ophthalmology",
+    "licenseNumber": "OP008",
+    "availableHours": {
+      "monday": ["08:00", "16:00"],
+      "wednesday": ["08:00", "16:00"],
+      "thursday": ["08:00", "16:00"],
+      "friday": ["08:00", "16:00"]
+    },
+    "breakTimes": {
+      "lunch": ["12:00", "13:00"]
+    },
+    "appointmentDuration": 30,
+    "bio": "Ophthalmologist specializing in cataract surgery, glaucoma treatment, and retinal disorders. Latest technology in eye care and surgery."
+  }
+]
